@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>猫と本</title>
+  <style>
+    body { margin: 0; background: #ebebeb; text-align: center; }
+    .pageContainer { position: relative; }
+    .pageContainer img { display: block; }
+    .textBox {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      box-sizing: border-box;
+      color: transparent;
+      font-family: sans-serif;
+      cursor: pointer;
+    }
+    .textBox p { margin: 0; }
+    .textBox:hover { outline: 2px solid #176354; }
+  </style>
+</head>
+<body>
+  <div class="page" style="display: inline-block">
+    <div class="pageContainer" style="width: 600px; height: 420px">
+      <img src="capitulo-sintetico/pagina-01.png" width="600" height="420" alt="猫と本の漫画">
+      <div class="textBox" style="left: 154px; top: 67px; width: 64px; height: 64px; font-size: 37px"><p>猫</p></div>
+      <div class="textBox" style="left: 423px; top: 67px; width: 64px; height: 64px; font-size: 37px"><p>本</p></div>
+    </div>
+  </div>
+</body>
+</html>

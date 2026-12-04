@@ -1,2 +1,5 @@
 config.py
 /host-data/*
+/.venv-test/
+/.pytest_cache/
+/tests/**/__pycache__/

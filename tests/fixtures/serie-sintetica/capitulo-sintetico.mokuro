@@ -1,0 +1,31 @@
+{
+  "version": "0.2.4",
+  "title": "猫と本",
+  "title_uuid": "fb55c2cc-a49f-4d45-9164-e4524b39a12a",
+  "volume": "capitulo-sintetico",
+  "volume_uuid": "4d4af9df-fad0-4229-853a-35978ce3c637",
+  "pages": [
+    {
+      "version": "0.2.4",
+      "img_width": 600,
+      "img_height": 420,
+      "blocks": [
+        {
+          "box": [154, 67, 218, 131],
+          "vertical": false,
+          "font_size": 37,
+          "lines_coords": [[[167, 80], [205, 80], [205, 118], [167, 118]]],
+          "lines": ["猫"]
+        },
+        {
+          "box": [423, 67, 487, 131],
+          "vertical": false,
+          "font_size": 37,
+          "lines_coords": [[[436, 80], [474, 80], [474, 118], [436, 118]]],
+          "lines": ["本"]
+        }
+      ],
+      "img_path": "pagina-01.png"
+    }
+  ]
+}

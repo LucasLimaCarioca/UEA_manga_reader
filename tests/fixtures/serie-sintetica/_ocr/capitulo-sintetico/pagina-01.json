@@ -1,0 +1,21 @@
+{
+  "version": "0.2.4",
+  "img_width": 600,
+  "img_height": 420,
+  "blocks": [
+    {
+      "box": [154, 67, 218, 131],
+      "vertical": false,
+      "font_size": 37,
+      "lines_coords": [[[167, 80], [205, 80], [205, 118], [167, 118]]],
+      "lines": ["猫"]
+    },
+    {
+      "box": [423, 67, 487, 131],
+      "vertical": false,
+      "font_size": 37,
+      "lines_coords": [[[436, 80], [474, 80], [474, 118], [436, 118]]],
+      "lines": ["本"]
+    }
+  ]
+}
