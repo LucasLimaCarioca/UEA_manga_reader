@@ -37,6 +37,63 @@ This reader uses [Mokuro](https://github.com/kha-white/mokuro) OCR manga files t
    - Frontend: http://localhost:3000 (use web browser)
    - Backend API: http://localhost:5000
 
+## Entrega Única de Testes Funcionais Automatizados — UEA
+
+Trabalho individual de Lucas Lima Carioca. A suíte de interface usa Selenium e pytest. A suíte de API usa pytest e requests para exercitar cinco operações, com um sexto caso que verifica a rejeição de um cadastro sem título. A [matriz de rastreabilidade](docs/rastreabilidade.md) vincula os nove testes aos casos manuais ou aos requisitos funcionais.
+
+### Pré-requisitos e instalação no Ubuntu
+
+- Git, Python 3.10 ou superior com `venv`, Docker Engine em execução e Docker Compose v2 com suporte a `up --wait`. O usuário precisa ter acesso ao Docker, e as portas locais `13000` e `15000` precisam estar livres.
+- Para a interface, instale Google Chrome ou Chromium. O Selenium Manager pode baixar o ChromeDriver. Se já tiver um driver compatível com a versão do navegador, use `HANABIRA_CHROME_BINARY` e `HANABIRA_CHROMEDRIVER` para indicar os caminhos dos executáveis.
+- A primeira instalação precisa de acesso à internet para baixar as imagens e dependências.
+
+```bash
+git clone --branch entrega-uea-testes-funcionais https://github.com/LucasLimaCarioca/hanabira.org_manga_reader.git
+cd hanabira.org_manga_reader
+python3 -m venv .venv-test
+source .venv-test/bin/activate
+python -m pip install -r tests/requirements.txt
+```
+
+### Dados e inicialização
+
+O Compose monta [`tests/fixtures`](tests/fixtures) em `/host-data/manga-library` para o importador. A pasta `serie-sintetica` contém a página original, o HTML no formato do leitor Mokuro, o `.mokuro` e o `_ocr`, com as regiões `猫` e `本`. A montagem é automática e somente para leitura. O backend usa os valores de exemplo de `config.py.example` e as suítes dispensam chaves de tradução. O banco e a biblioteca importada usam volumes próprios do projeto `hanabira-uea-funcional`.
+
+```bash
+docker compose -p hanabira-uea-funcional -f tests/compose.yml up --build --wait --wait-timeout 120
+mkdir -p evidencias
+```
+
+A interface fica em `http://localhost:13000` e a API em `http://localhost:15000`.
+
+### Execução e evidências
+
+A suíte de API gera [evidencias/api.xml](evidencias/api.xml).
+
+```bash
+python -m pytest -v tests/api --junitxml=evidencias/api.xml
+```
+
+A suíte de interface roda em modo headless e gera [evidencias/ui.xml](evidencias/ui.xml).
+
+```bash
+python -m pytest -v tests/ui --junitxml=evidencias/ui.xml
+```
+
+Cada comando coleta somente a respectiva suíte. É possível repetir os dois comandos na mesma instância do Compose. Os testes criam seus próprios registros e cada caso de interface abre um perfil novo de navegador.
+
+### Encerramento
+
+O comando encerra os contêineres e remove os volumes do projeto de teste. Os XML continuam na pasta `evidencias/` da máquina.
+
+```bash
+docker compose -p hanabira-uea-funcional -f tests/compose.yml down --volumes
+```
+
+### Extras
+
+Nenhum extra foi entregue.
+
 ## Importing Mokuro Files
 
 Before you can read manga in the application, you need to import your Mokuro-processed files into the correct directory structure.

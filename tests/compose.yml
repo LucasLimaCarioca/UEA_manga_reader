@@ -1,0 +1,39 @@
+name: hanabira-uea-funcional
+
+services:
+  backend:
+    build:
+      context: ../backend
+    volumes:
+      - backend_data:/app/data
+      - library:/app/shared/library
+      - ../config.py.example:/app/config.py:ro
+    ports:
+      - "127.0.0.1:15000:5000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:5000/health"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: ../tests/frontend.Dockerfile
+    volumes:
+      - library:/app/.next/standalone/public/library
+      - ./fixtures:/host-data/manga-library:ro
+    ports:
+      - "127.0.0.1:13000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(response => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  backend_data:
+  library:
