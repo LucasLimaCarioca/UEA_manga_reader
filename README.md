@@ -2,54 +2,108 @@
 
 Trabalho individual da equipe Xerente com único membro sendo Lucas Lima Carioca. A suíte de interface usa Selenium e pytest. A [matriz de rastreabilidade](docs/rastreabilidade.md) vincula os nove testes aos casos manuais ou aos requisitos funcionais.
 
-### Pré-requisitos e instalação no Ubuntu
+### 1. Pré-requisitos por sistema
 
-- Git, Python 3.10 ou superior com `venv`, Docker Engine em execução e Docker Compose v2 com suporte a `up --wait`. O usuário precisa ter acesso ao Docker, e as portas locais `13000` e `15000` precisam estar livres.
-- Para a interface, instale Google Chrome ou Chromium. O Selenium Manager pode baixar o ChromeDriver. Se já tiver um driver compatível com a versão do navegador, use `HANABIRA_CHROME_BINARY` e `HANABIRA_CHROMEDRIVER` para indicar os caminhos dos executáveis.
-- A primeira instalação precisa de acesso à internet para baixar as imagens e dependências.
+- **Windows (PowerShell nativo).** Instale Git para Windows e Python 3.10 ou superior com o comando `py` disponível. Instale e abra o Docker Desktop pelo menu Iniciar. Aguarde o motor iniciar no modo de contêineres Linux. Mesmo que o Docker Desktop use WSL 2 internamente, use o PowerShell do Windows para todos os passos deste guia. [Git para Windows](https://git-scm.com/install/windows), [Python para Windows](https://www.python.org/downloads/windows/), [Docker Desktop para Windows](https://docs.docker.com/desktop/setup/install/windows-install/).
+- **macOS (Terminal/zsh).** Instale Git e Python 3.10 ou superior. Em ** → Sobre Este Mac**, confira se a máquina tem chip Apple (Apple Silicon) ou processador Intel. Baixe o instalador correspondente do Docker Desktop, abra o aplicativo em **Aplicativos** e aguarde o motor iniciar. [Git para macOS](https://git-scm.com/install/mac), [Python para macOS](https://www.python.org/downloads/macos/), [Docker Desktop para macOS](https://docs.docker.com/desktop/setup/install/mac-install/).
+- **Ubuntu (Bash).** Se necessário, rode `sudo apt update` e `sudo apt install git python3 python3-venv`. Use Python 3.10 ou superior e Docker Engine com o plugin Compose. A conta usada no terminal precisa ter acesso ao Docker. [Instalação do Docker Engine no Ubuntu](https://docs.docker.com/engine/install/ubuntu/), [acesso ao Docker no Linux](https://docs.docker.com/engine/install/linux-postinstall/).
+- **Todos os sistemas.** Instale Google Chrome ou Chromium para os testes de interface. Abra `chrome://version` no navegador para conferir a versão. A primeira instalação precisa de acesso à internet para baixar as imagens Docker, as dependências e, se necessário, o ChromeDriver. [Download do Google Chrome](https://www.google.com/chrome/).
+
+No terminal escolhido, confirme que Git e Docker respondem. Use Compose v2 ou posterior com suporte a `up --wait`.
+
+```text
+git --version
+docker compose version
+docker info
+```
+
+### 2. Clonar e preparar o Python
+
+**Windows — PowerShell nativo**
+
+```powershell
+py -3 --version
+git clone --branch entrega-uea-testes-funcionais https://github.com/LucasLimaCarioca/UEA_manga_reader.git
+Set-Location UEA_manga_reader
+py -3 -m venv .venv-test
+.\.venv-test\Scripts\python.exe -m pip install -r tests/requirements.txt
+```
+
+**macOS — Terminal/zsh ou Ubuntu — Bash**
 
 ```bash
-git clone --branch entrega-uea-testes-funcionais https://github.com/LucasLimaCarioca/hanabira.org_manga_reader.git
-cd hanabira.org_manga_reader
+python3 --version
+git clone --branch entrega-uea-testes-funcionais https://github.com/LucasLimaCarioca/UEA_manga_reader.git
+cd UEA_manga_reader
 python3 -m venv .venv-test
-source .venv-test/bin/activate
-python -m pip install -r tests/requirements.txt
+.venv-test/bin/python -m pip install -r tests/requirements.txt
 ```
 
-### Dados e inicialização
+Os comandos usam o Python do ambiente virtual diretamente. A ativação e a alteração da política de execução do PowerShell são dispensadas.
 
-O Compose monta [`tests/fixtures`](tests/fixtures) em `/host-data/manga-library` para o importador. A pasta `serie-sintetica` contém a página original, o HTML no formato do leitor Mokuro, o `.mokuro` e o `_ocr`, com as regiões `猫` e `本`. A montagem é automática e somente para leitura. O backend usa os valores de exemplo de `config.py.example` e as suítes dispensam chaves de tradução. O banco e a biblioteca importada usam volumes próprios do projeto `hanabira-uea-funcional`.
+### 3. Subir a aplicação e executar os testes
 
-```bash
+Na raiz do clone, rode o mesmo comando no PowerShell, no zsh ou no Bash e aguarde o Compose indicar que os serviços estão saudáveis.
+
+```text
 docker compose -p hanabira-uea-funcional -f tests/compose.yml up --build --wait --wait-timeout 120
+```
+
+A interface fica na porta **13000** (`http://localhost:13000`) e a API na **15000** (`http://localhost:15000`). O Compose monta automaticamente o capítulo sintético de `tests/fixtures` e usa `config.py.example`. Os testes dispensam mangá externo e chaves de API. [Capítulo sintético](tests/fixtures).
+
+**Windows — PowerShell nativo**
+
+```powershell
+New-Item -ItemType Directory -Path evidencias -Force | Out-Null
+.\.venv-test\Scripts\python.exe -m pytest -v tests/api --junitxml=evidencias/api.xml
+.\.venv-test\Scripts\python.exe -m pytest -v tests/ui --junitxml=evidencias/ui.xml
+```
+
+**macOS — Terminal/zsh ou Ubuntu — Bash**
+
+```bash
 mkdir -p evidencias
+.venv-test/bin/python -m pytest -v tests/api --junitxml=evidencias/api.xml
+.venv-test/bin/python -m pytest -v tests/ui --junitxml=evidencias/ui.xml
 ```
 
-A interface fica em `http://localhost:13000` e a API em `http://localhost:15000`.
+A primeira suíte executa **6 testes de API**. A segunda executa **3 testes de interface** com Selenium em modo headless. Os comandos podem ser repetidos com o Compose em execução. Abra os relatórios da sua rodada em `evidencias/`, na raiz do clone, com um navegador ou editor de texto. [api.xml](evidencias/api.xml), [ui.xml](evidencias/ui.xml).
 
-### Execução e evidências
+O roteiro Bash foi executado em um clone limpo no Zorin OS 18.2 (base Ubuntu), com Python 3.12.3. Para Windows e macOS, o guia fornece os comandos dos terminais nativos.
 
-A suíte de API gera [evidencias/api.xml](evidencias/api.xml).
+### 4. Encerrar o ambiente e resolver problemas comuns
 
-```bash
-python -m pytest -v tests/api --junitxml=evidencias/api.xml
-```
+Na raiz do clone, execute o comando abaixo em qualquer um dos três terminais. Ele encerra os contêineres do projeto `hanabira-uea-funcional`. A opção `--volumes` também apaga o banco e a biblioteca importada **do projeto de teste**. Os XML estão no clone e continuam disponíveis em `evidencias/`.
 
-A suíte de interface roda em modo headless e gera [evidencias/ui.xml](evidencias/ui.xml).
-
-```bash
-python -m pytest -v tests/ui --junitxml=evidencias/ui.xml
-```
-
-Cada comando coleta somente a respectiva suíte. É possível repetir os dois comandos na mesma instância do Compose. Os testes criam seus próprios registros e cada caso de interface abre um perfil novo de navegador.
-
-### Encerramento
-
-O comando encerra os contêineres e remove os volumes do projeto de teste. Os XML continuam na pasta `evidencias/` da máquina.
-
-```bash
+```text
 docker compose -p hanabira-uea-funcional -f tests/compose.yml down --volumes
 ```
+
+- **Docker desligado.** Se `docker info` falhar, abra o Docker Desktop no Windows ou macOS. No Ubuntu com Docker Engine, inicie o serviço com `sudo systemctl start docker`. Rode `docker info` novamente antes de subir o Compose.
+- **Portas ocupadas.** Libere as portas `13000` e `15000`, encerrando o serviço ou contêiner que as estiver usando, e repita a inicialização. As URLs dos testes usam essas portas.
+- **Chrome ou ChromeDriver não encontrado.** O Selenium Manager tenta localizar o navegador e obter um driver compatível. Se precisar indicar algum executável manualmente, rode as atribuições correspondentes abaixo antes da suíte de interface. Substitua os caminhos de exemplo pelos reais. Consulte o caminho do navegador em `chrome://version` e use um ChromeDriver compatível com a versão instalada. [Selenium Manager](https://www.selenium.dev/documentation/selenium_manager/), [ChromeDriver](https://developer.chrome.com/docs/chromedriver/downloads/version-selection/).
+
+**PowerShell**
+
+```powershell
+$env:HANABIRA_CHROME_BINARY = "$env:ProgramFiles\Google\Chrome\Application\chrome.exe"
+$env:HANABIRA_CHROMEDRIVER = 'C:\Ferramentas\chromedriver.exe'
+```
+
+**Terminal/zsh no macOS**
+
+```zsh
+export HANABIRA_CHROME_BINARY='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+export HANABIRA_CHROMEDRIVER="$HOME/Downloads/chromedriver"
+```
+
+**Bash no Ubuntu**
+
+```bash
+export HANABIRA_CHROME_BINARY=/usr/bin/google-chrome
+export HANABIRA_CHROMEDRIVER="$HOME/Downloads/chromedriver"
+```
+
 # Mokuro Reader Enhanced
 
 A self-hosted, mokuro-based manga reader with enhanced features for Japanese language learners. Developed by [hanabira.org](https://hanabira.org).
