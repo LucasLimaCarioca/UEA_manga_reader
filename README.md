@@ -23,7 +23,7 @@ docker info
 
 ```powershell
 py -3 --version
-git clone --branch entrega-uea-testes-funcionais https://github.com/LucasLimaCarioca/UEA_manga_reader.git
+git clone --branch main https://github.com/LucasLimaCarioca/UEA_manga_reader.git
 Set-Location UEA_manga_reader
 py -3 -m venv .venv-test
 .\.venv-test\Scripts\python.exe -m pip install -r tests/requirements.txt
@@ -33,7 +33,7 @@ py -3 -m venv .venv-test
 
 ```bash
 python3 --version
-git clone --branch entrega-uea-testes-funcionais https://github.com/LucasLimaCarioca/UEA_manga_reader.git
+git clone --branch main https://github.com/LucasLimaCarioca/UEA_manga_reader.git
 cd UEA_manga_reader
 python3 -m venv .venv-test
 .venv-test/bin/python -m pip install -r tests/requirements.txt
