@@ -1,45 +1,6 @@
-# Mokuro Reader Enhanced
-
-A self-hosted, mokuro-based manga reader with enhanced features for Japanese language learners. Developed by [hanabira.org](https://hanabira.org).
-
-**⚠️ Experimental Release:** This is an early version intended for early adopters. The application may contain bugs and incomplete features. Use at your own risk and expect potential issues.
-
-**License:** MIT
-
-**Legal Notice:** This application is designed for use with legally obtained manga only. Users are responsible for ensuring they have the legal right to use any manga content with this reader. Legal manga sources include [BookWalker.jp](https://bookwalker.jp/), physical books, and other authorized distributors.
-
-## About
-
-This reader uses [Mokuro](https://github.com/kha-white/mokuro) OCR manga files to provide an enhanced reading experience with features like text extraction, dictionary lookups, and SRS flashcards. 
-
-**Important:** This is a self-hosted application that requires Docker to run. You need to prepare your manga files with Mokuro first (see [Mokuro's documentation](https://github.com/kha-white/mokuro) for OCR processing), then use this reader to view them.
-
-## Quick Start
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/tristcoil/hanabira.org_manga_reader.git
-   cd hanabira.org_manga_reader
-   ```
-
-2. **Configure the application (to setup your DEEPL and OpenAI API keys for translations, you can leave they keys empty, the config just needs to exist)**
-   ```bash
-   cp config.py.example config.py
-   ```
-
-3. **Build and run with Docker**
-   ```bash
-   docker compose build
-   docker compose up
-   ```
-
-4. **Access the application**
-   - Frontend: http://localhost:3000 (use web browser)
-   - Backend API: http://localhost:5000
-
 ## Entrega Única de Testes Funcionais Automatizados — UEA
 
-Trabalho individual de Lucas Lima Carioca. A suíte de interface usa Selenium e pytest. A suíte de API usa pytest e requests para exercitar cinco operações, com um sexto caso que verifica a rejeição de um cadastro sem título. A [matriz de rastreabilidade](docs/rastreabilidade.md) vincula os nove testes aos casos manuais ou aos requisitos funcionais.
+Trabalho individual da equipe Xerente com único membro sendo Lucas Lima Carioca. A suíte de interface usa Selenium e pytest. A [matriz de rastreabilidade](docs/rastreabilidade.md) vincula os nove testes aos casos manuais ou aos requisitos funcionais.
 
 ### Pré-requisitos e instalação no Ubuntu
 
@@ -89,10 +50,44 @@ O comando encerra os contêineres e remove os volumes do projeto de teste. Os XM
 ```bash
 docker compose -p hanabira-uea-funcional -f tests/compose.yml down --volumes
 ```
+# Mokuro Reader Enhanced
 
-### Extras
+A self-hosted, mokuro-based manga reader with enhanced features for Japanese language learners. Developed by [hanabira.org](https://hanabira.org).
 
-Nenhum extra foi entregue.
+**⚠️ Experimental Release:** This is an early version intended for early adopters. The application may contain bugs and incomplete features. Use at your own risk and expect potential issues.
+
+**License:** MIT
+
+**Legal Notice:** This application is designed for use with legally obtained manga only. Users are responsible for ensuring they have the legal right to use any manga content with this reader. Legal manga sources include [BookWalker.jp](https://bookwalker.jp/), physical books, and other authorized distributors.
+
+## About
+
+This reader uses [Mokuro](https://github.com/kha-white/mokuro) OCR manga files to provide an enhanced reading experience with features like text extraction, dictionary lookups, and SRS flashcards. 
+
+**Important:** This is a self-hosted application that requires Docker to run. You need to prepare your manga files with Mokuro first (see [Mokuro's documentation](https://github.com/kha-white/mokuro) for OCR processing), then use this reader to view them.
+
+## Quick Start
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/tristcoil/hanabira.org_manga_reader.git
+   cd hanabira.org_manga_reader
+   ```
+
+2. **Configure the application (to setup your DEEPL and OpenAI API keys for translations, you can leave they keys empty, the config just needs to exist)**
+   ```bash
+   cp config.py.example config.py
+   ```
+
+3. **Build and run with Docker**
+   ```bash
+   docker compose build
+   docker compose up
+   ```
+
+4. **Access the application**
+   - Frontend: http://localhost:3000 (use web browser)
+   - Backend API: http://localhost:5000
 
 ## Importing Mokuro Files
 
